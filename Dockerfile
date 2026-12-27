@@ -1,3 +1,7 @@
-FROM cgr.dev/chainguard/nginx:latest
-COPY index.html /usr/share/nginx/html/toolbox/notifchecker/index.html
-EXPOSE 8080
+FROM python:latest
+
+WORKDIR /app
+
+COPY index.html ./toolbox/notifchecker/
+
+ENTRYPOINT ["python3", "-m", "http.server", "8080"]
